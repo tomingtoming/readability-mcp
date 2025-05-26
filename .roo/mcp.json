@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "readability-mcp": {
+      "command": "deno",
+      "args": [
+        "run",
+        "--allow-net",
+        "main.ts"
+      ]
+    }
+  }
+}
