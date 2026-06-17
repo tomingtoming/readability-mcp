@@ -16,6 +16,15 @@ server.tool(
     const results = await Promise.all(
       urls.map(async (url) => {
         const response = await fetch(url);
+        if (!response.ok) {
+          return {
+            type: "error",
+            url,
+            status: response.status,
+            statusText: response.statusText,
+            message: `Failed to fetch: ${response.status} ${response.statusText}`,
+          };
+        }
         const html = await response.text();
         const extracted = extract(html, { charThreshold: 100 });
         const markdown = toMarkdown(extracted.root);

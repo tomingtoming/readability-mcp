@@ -1,0 +1,13 @@
+{
+    "servers": {
+        "readability": {
+            "type": "stdio",
+            "command": "deno",
+            "args": [
+                "run",
+                "--allow-net",
+                "./dev/readability-mcp/main.ts"
+            ]
+        }
+    }
+}
